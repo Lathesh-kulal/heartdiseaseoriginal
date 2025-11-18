@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Doctor Login</title>
+    <style>
+      .flash-message {
+        color: white;
+        background-color: #f44336;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body style="margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #f2f2f2; font-family: Arial, sans-serif;">
+    <div style="background-color: #fff; padding: 20px 30px; border-radius: 8px; width: 300px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+      <h2 style="color: #333; text-align: center;">Doctor Login</h2>
+
+      <!-- Flash message block -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST">
+        <label style="display: block; margin-bottom: 10px;">
+          Username:
+          <input name="username" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px;" required>
+        </label>
+
+        <label style="display: block; margin-bottom: 10px;">
+          Password:
+          <input name="password" type="password" style="width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px;" required>
+        </label>
+
+        <input type="submit" value="Login" style="background-color: #4CAF50; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%;">
+      </form>
+
+      <p style="margin-top: 15px; text-align: center;">New user? <a href="/register" style="color: #4CAF50;">Register</a></p>
+    </div>
+  </body>
+</html>
+

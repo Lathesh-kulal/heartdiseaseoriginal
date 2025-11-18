@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Heart Disease Prediction</title>
+  <script>
+    function validateForm(event) {
+      const fields = [
+        'age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg',
+        'thalach', 'exang', 'oldpeak', 'slope', 'ca', 'thal'
+      ];
+
+      for (let field of fields) {
+        const value = document.forms["predictForm"][field].value;
+        if (value === "" || isNaN(value)) {
+          alert(`Invalid input in field "${field.toUpperCase()}". Please enter a numeric value.`);
+          event.preventDefault(); // Stop form submission
+          return false;
+        }
+      }
+      return true;
+    }
+  </script>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f0f2f5;">
+
+<h2 style="text-align: center; color: #333;">Heart Disease Prediction</h2>
+
+<form name="predictForm" method="POST" onsubmit="return validateForm(event)"
+      style="max-width: 400px; margin: 0 auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+  <label>Age:</label><br>
+  <input name="age" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Sex:</label><br>
+  <input name="sex" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>CP:</label><br>
+  <input name="cp" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Trestbps:</label><br>
+  <input name="trestbps" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Chol:</label><br>
+  <input name="chol" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>FBS:</label><br>
+  <input name="fbs" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>RestECG:</label><br>
+  <input name="restecg" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Thalach:</label><br>
+  <input name="thalach" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Exang:</label><br>
+  <input name="exang" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Oldpeak:</label><br>
+  <input name="oldpeak" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Slope:</label><br>
+  <input name="slope" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>CA:</label><br>
+  <input name="ca" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <label>Thal:</label><br>
+  <input name="thal" type="number" step="any" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+
+  <input type="submit" value="Predict" style="width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">
+</form>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #e0eafc, #cfdef3);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+
+      .card {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      h2 {
+        color: #333;
+        text-shadow: 1px 1px 2px #ccc;
+      }
+
+      p {
+        font-size: 20px;
+        color: #444;
+      }
+
+      strong {
+        font-weight: bold;
+        color: #2196F3;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .buttons a {
+        text-decoration: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        margin: 10px 5px;
+        display: inline-block;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .buttons a:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      }
+
+      .check {
+        background-color: #4CAF50;
+      }
+
+      .view {
+        background-color: #2196F3;
+      }
+
+      .logout {
+        background-color: #f44336;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="card">
+
+      <!-- Heartbeat GIF (optional) -->
+      <!-- <img src="heartbeat.gif" alt="Heartbeat" style="width: 80px; margin-bottom: 20px;"> -->
+
+      <h2>Prediction Result</h2>
+
+      <p>
+        Heart Disease: <strong>{{ result }}</strong>
+      </p>
+
+      <div class="buttons">
+        <a href="/form" class="check">Check Another</a>
+        <a href="/details" class="view">View Details</a>
+        <a href="/logout" class="logout">Logout</a>
+      </div>
+
+    </div>
+
+  </body>
+</html>

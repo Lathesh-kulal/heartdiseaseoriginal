@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prediction History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      padding: 30px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th {
+      background-color: #2196F3;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .back-btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Prediction History</h2>
+
+  <table>
+    <tr>
+      <th>Age</th><th>Sex</th><th>CP</th><th>Trestbps</th><th>Chol</th>
+      <th>FBS</th><th>RestECG</th><th>Thalach</th><th>Exang</th><th>Oldpeak</th>
+      <th>Slope</th><th>CA</th><th>Thal</th><th>Result</th>
+    </tr>
+    {% for record in records %}
+    <tr>
+      {% for value in record.input %}
+      <td>{{ value }}</td>
+      {% endfor %}
+      <td><strong>{{ record.result }}</strong></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="button" style="text-align: center;">
+    <a href="/form" class="back-btn">Back to Form</a>
+    <a href="/logout" class="logout">Logout</a>
+    
+  </div>
+
+</body>
+</html>
